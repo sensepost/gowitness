@@ -168,7 +168,11 @@ const GalleryPage = () => {
     const rawDate = format(probedDate, "PPpp"); // Formats the date in a readable format
 
     return (
-      <Link to={`/screenshot/${screenshot.id}`} key={screenshot.id}>
+      <Link
+        to={`/screenshot/${screenshot.id}`}
+        state={{ from: `/gallery?${searchParams.toString()}` }}
+        key={screenshot.id}
+      >
         <Card className="group overflow-hidden transition-all hover:shadow-lg flex flex-col h-full">
           <CardContent className="p-0 relative flex-grow">
             {screenshot.failed ? (

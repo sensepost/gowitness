@@ -7,7 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ExternalLink, ChevronLeft, ChevronRight, Code, ClockIcon, Trash2Icon, DownloadIcon, ImagesIcon, ZoomInIcon, CopyIcon } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, } from "@/components/ui/dialog";
 import { WideSkeleton } from '@/components/loading';
-import { Form, Link, useNavigate, useParams } from 'react-router';
+import { Form, Link, useLocation, useNavigate, useParams } from 'react-router';
 import { format, formatDistanceToNow } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -27,6 +27,11 @@ const ScreenshotDetailPage = () => {
   const [wappalyzer, setWappalyzer] = useState<apitypes.wappalyzer>({});
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // The gallery passes its filters and page along so that deleting a result
+  // can return there instead of resetting the user to page one.
+  const from: string | undefined = (location.state as { from?: string } | null)?.from;
 
   const { id } = useParams<{ id: string; }>();
   if (!id) throw new Error("Somehow, detail id is not defined");
@@ -155,7 +160,7 @@ const ScreenshotDetailPage = () => {
                       <Button variant="outline" onClick={() => setIsDeleteDialogOpen(false)}>
                         Cancel
                       </Button>
-                      <Form method="post">
+                      <Form method="post" action={`?from=${encodeURIComponent(from ?? '')}`}>
                         <Button type="submit" variant="destructive" onClick={() => setIsDeleteDialogOpen(false)}>
                           Delete
                         </Button>
