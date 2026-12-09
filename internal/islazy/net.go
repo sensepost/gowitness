@@ -20,13 +20,15 @@ func IpsInCIDR(cidr string) ([]string, error) {
 	var ips []string
 	ip := make(net.IP, 4) // Preallocate buffer
 
-	// Iterate over the range of IPs
+	// Exclude only the true network and broadcast addresses, and only for
+	// prefixes larger than /31 (a /31 link has neither)
+	ones, _ := ipnet.Mask.Size()
 	for i := start; i <= end; i++ {
-		// Exclude network and broadcast addresses in larger CIDR ranges
-		if !(i&0xFF == 255 || i&0xFF == 0) || ipnet.Mask[3] >= 30 {
-			binary.BigEndian.PutUint32(ip, i)
-			ips = append(ips, ip.String())
+		if ones < 31 && (i == start || i == end) {
+			continue
 		}
+		binary.BigEndian.PutUint32(ip, i)
+		ips = append(ips, ip.String())
 	}
 
 	return ips, nil

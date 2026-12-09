@@ -92,5 +92,5 @@ func sampleCoordinate(scale float64, max int, pos int) int {
 }
 
 func toGray(r, g, b uint32) float64 {
-	return 0.299*float64(r/257) + 0.587*float64(g/257) + 0.114*float64(b/256)
+	return 0.299*float64(r/257) + 0.587*float64(g/257) + 0.114*float64(b/257)
 }

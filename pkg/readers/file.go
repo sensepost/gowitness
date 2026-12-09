@@ -196,5 +196,7 @@ func (fr *FileReader) ports() []int {
 }
 
 func isIPv6(hostname string) bool {
-	return len(hostname) > 0 && hostname[0] == '[' && hostname[len(hostname)-1] == ']'
+	// url.URL.Hostname() strips the brackets from an IPv6 literal, so a
+	// bracket check never matches here; a ':' does.
+	return strings.Contains(hostname, ":")
 }
