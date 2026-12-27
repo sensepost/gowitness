@@ -90,7 +90,7 @@ func (nr *NmapReader) Read(ch chan<- string) error {
 				}
 
 				// apply partial service filter
-				if len(nr.Options.ServiceContains) > 0 && !strings.Contains(nr.Options.ServiceContains, port.Service.Name) {
+				if len(nr.Options.ServiceContains) > 0 && !strings.Contains(port.Service.Name, nr.Options.ServiceContains) {
 					continue
 				}
 
