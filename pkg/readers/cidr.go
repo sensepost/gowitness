@@ -120,7 +120,14 @@ func (cr *CidrReader) ips() ([]string, error) {
 
 		scanner := bufio.NewScanner(file)
 		for scanner.Scan() {
-			cidrs = append(cidrs, strings.TrimSpace(scanner.Text()))
+			line := strings.TrimSpace(scanner.Text())
+			if line == "" {
+				continue
+			}
+			cidrs = append(cidrs, line)
+		}
+		if err := scanner.Err(); err != nil {
+			return nil, err
 		}
 	}
 
